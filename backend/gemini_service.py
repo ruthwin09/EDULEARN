@@ -1,8 +1,12 @@
+import os
 import google.generativeai as genai
+
 
 class GeminiService:
     def __init__(self):
-        genai.configure(api_key="AQ.Ab8RN6LvFffbID01_YSV8xDP4aJjUIkA3XQIk3XhcPa6z4u-Gg")
+        api_key = os.getenv("GEMINI_API_KEY")
+
+        genai.configure(api_key=api_key)
 
         self.model = genai.GenerativeModel("gemini-1.5-flash")
 
